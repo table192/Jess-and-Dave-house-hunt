@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jess &amp; Dave House Hunt · Charlotte Area</title>
-  <meta name="description" content="Jess &amp; Dave’s Charlotte-area house hunt: $625k–$850k, 4+ BR / 3+ BA, first-floor en-suite, basement, backyard, brick/stone, top schools.">
+  <meta name="description" content="Jess &amp; Dave’s Charlotte-area house hunt: Huntersville first, then Cornelius/Davidson, Matthews, Mint Hill, and South Charlotte. $625k–$850k, 4+ BR / 3+ BA, first-floor en-suite, basement.">
   <meta name="theme-color" content="#3d5a45">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -33,11 +33,14 @@
           <h1>Jess &amp; Dave</h1>
         </div>
         <button type="button" class="btn btn-share" id="share-btn" aria-label="Share feedback with Mario">
-          Share with Mario
+          Share Feedback with Mario
         </button>
       </div>
+      <p class="locations-line" id="locations-line">
+        Huntersville (#1 priority — where Jess &amp; Dave live now) · Cornelius &amp; Davidson (no farther north than Davidson) · Matthews · Mint Hill · South Charlotte
+      </p>
       <p class="criteria-line" id="criteria-line">
-        $625k–$850k · 4+ BR / 3+ BA · 1st-Floor En-Suite · Basement · Nice Backyard · Brick/Stone Ideal · Top Schools (Autism IEP &amp; Classroom ABA)
+        $625k–$850k · 4+ BR / 3+ BA · 1st-Floor En-Suite · Basement · Nice Backyard · Brick/Stone Ideal · Private school that allows in-class ABA
       </p>
       <p class="meta-line" id="generated-line">Loading verified listings…</p>
     </div>
@@ -47,8 +50,8 @@
     <section class="panel school-panel" id="school-panel">
       <button type="button" class="panel-toggle" id="school-toggle" aria-expanded="false" aria-controls="school-body">
         <span>
-          <strong>Schools, Autism IEP &amp; Classroom ABA Policy Guide</strong>
-          <small>Verified district findings — tap to expand</small>
+          <strong>Private-School ABA &amp; NC ESA+ Guide</strong>
+          <small>Nura’s updated school-access briefing — tap to expand</small>
         </span>
         <span class="chevron" aria-hidden="true">▾</span>
       </button>
@@ -64,7 +67,7 @@
         <button type="button" class="tab is-active" role="tab" id="tab-matches" data-tab="matches" aria-selected="true">Matches <span class="count" id="count-matches">0</span></button>
         <button type="button" class="tab" role="tab" id="tab-near" data-tab="near" aria-selected="false">Near Misses <span class="count" id="count-near">0</span></button>
         <button type="button" class="tab" role="tab" id="tab-favorites" data-tab="favorites" aria-selected="false">Favorites <span class="count" id="count-favorites">0</span></button>
-        <button type="button" class="tab" role="tab" id="tab-hidden" data-tab="hidden" aria-selected="false">Hidden <span class="count" id="count-hidden">0</span></button>
+        <button type="button" class="tab" role="tab" id="tab-hidden" data-tab="hidden" aria-selected="false">Not Interested <span class="count" id="count-hidden">0</span></button>
       </div>
       <label class="sort-wrap">
         <span>Sort</span>
@@ -88,7 +91,7 @@
 
   <footer class="site-footer">
     <p id="method-note"></p>
-    <p>Favorites and hide reasons stay on this device. Weekly listing updates keep the same home IDs, so your notes persist.</p>
+    <p>Favorites and Not Interested notes stay on this device. Weekly listing updates keep the same home IDs, so your notes persist.</p>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
@@ -101,7 +104,7 @@
     </div>
     <div class="lightbox-stage" id="lightbox-stage">
       <button type="button" class="nav-btn prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
-      <img id="lightbox-image" alt="">
+      <img id="lightbox-image" alt="" referrerpolicy="no-referrer">
       <button type="button" class="nav-btn next" id="lightbox-next" aria-label="Next photo">›</button>
       <div class="lightbox-index" id="lightbox-index">1 / 1</div>
     </div>
@@ -114,14 +117,15 @@
   <div class="sheet-backdrop" id="hide-backdrop" hidden></div>
   <div class="bottom-sheet" id="hide-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="hide-title">
     <div class="sheet-handle" aria-hidden="true"></div>
-    <h2 id="hide-title">Why pass on this home?</h2>
+    <h2 id="hide-title">Not Interested</h2>
     <p class="sheet-sub" id="hide-address"></p>
+    <p class="sheet-help">Why didn't you like this one? Your notes help Rhea refine the search</p>
     <div class="chip-grid" id="reason-chips"></div>
     <label class="note-label" for="hide-note">Custom note</label>
-    <textarea id="hide-note" rows="3" placeholder="Anything else Mario should know?"></textarea>
+    <textarea id="hide-note" rows="3" placeholder="Why didn't you like this one? Your notes help Rhea refine the search"></textarea>
     <div class="sheet-actions">
       <button type="button" class="btn btn-ghost" id="hide-cancel">Cancel</button>
-      <button type="button" class="btn btn-primary" id="hide-save">Save &amp; Hide</button>
+      <button type="button" class="btn btn-primary" id="hide-save">Save as Not Interested</button>
     </div>
   </div>
 

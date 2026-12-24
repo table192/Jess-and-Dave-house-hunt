@@ -39,6 +39,8 @@
   const els = {
     listings: document.getElementById("listings"),
     generated: document.getElementById("generated-line"),
+    locations: document.getElementById("locations-line"),
+    criteria: document.getElementById("criteria-line"),
     schoolToggle: document.getElementById("school-toggle"),
     schoolBody: document.getElementById("school-body"),
     comingSoon: document.getElementById("coming-soon"),
@@ -142,14 +144,41 @@
     return `./photos/${listing.id}/${String(index + 1).padStart(2, "0")}.jpg`;
   }
 
+  function listedLocalPhotoSrc(listing, index) {
+    const local = listing.local_photos || [];
+    return local[index] ? `./${String(local[index]).replace(/^\.\//, "")}` : "";
+  }
+
   function photoSrc(listing, index) {
     return localPhotoSrc(listing, index);
   }
 
+  function photoImgAttrs(listing, index) {
+    const remote = (listing.photo_urls || [])[index] || "";
+    const local = localPhotoSrc(listing, index);
+    const listed = listedLocalPhotoSrc(listing, index);
+    return `src="${escapeHtml(photoSrc(listing, index))}" data-remote-src="${escapeHtml(remote)}" data-local-src="${escapeHtml(local)}" data-listed-local-src="${escapeHtml(listed)}" loading="lazy"`;
+  }
+
+  function srcMatches(img, candidate) {
+    if (!candidate) return false;
+    try {
+      return img.src === new URL(candidate, window.location.href).href;
+    } catch (err) {
+      return img.getAttribute("src") === candidate;
+    }
+  }
+
   function applyImageFallback(img) {
     img.addEventListener("error", () => {
+      const listed = img.dataset.listedLocalSrc;
+      if (listed && img.dataset.triedListedLocal !== "1" && !srcMatches(img, listed)) {
+        img.dataset.triedListedLocal = "1";
+        img.src = listed;
+        return;
+      }
       const remote = img.dataset.remoteSrc;
-      if (remote && img.dataset.triedRemote !== "1") {
+      if (remote && img.dataset.triedRemote !== "1" && !srcMatches(img, remote)) {
         img.dataset.triedRemote = "1";
         img.src = remote;
         return;
@@ -191,11 +220,33 @@
     const cms = report.cms || {};
     const ucps = report.ucps || {};
     const other = report.other_districts || {};
+    const ranking = report.town_ranking_for_aba || [];
     const question =
       "Would this school allow our child’s private ABA therapist to work in the classroom under the IEP, and what credentialing, background check, and written agreement would be required?";
 
     els.schoolBody.innerHTML = `
+      <div class="guide-callout guide-priority">
+        <h3>#1 Priority</h3>
+        <p>${escapeHtml(report.priority || "A school allowing a parent-paid private ABA therapist (RBT) in class without pull-outs or reduced hours.")}</p>
+      </div>
+      <div class="guide-callout guide-reality">
+        <h3>Public/Charter Reality</h3>
+        <p>${escapeHtml(report.public_schools_and_charters || "CMS, Mooresville Graded, Iredell-Statesville, and most charters generally refuse ongoing in-class private ABA (at most ~1 hr/semester BCBA observation).")}</p>
+      </div>
+      <div class="guide-callout guide-path">
+        <h3>Realistic Path — Private Schools + NC ESA+ Grant</h3>
+        <p>${escapeHtml(report.private_school_path || "Decided school-by-school; NC's ESA+ grant can fund a 1:1 classroom aide at an approving private school (2027–28 applications open the first Monday of February 2027).")}</p>
+      </div>
+      <div class="guide-callout guide-rank">
+        <h3>Town Ranking</h3>
+        <ul class="rank-list">${ranking.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      </div>
+      <div class="guide-callout guide-county">
+        <h3>County Line Note</h3>
+        <p>${escapeHtml(report.county_line_note || "")}</p>
+      </div>
       <p>${escapeHtml(report.summary)}</p>
+      ${report.source_note ? `<p><em>${escapeHtml(report.source_note)}</em></p>` : ""}
       <h3>North Carolina</h3>
       <p>${escapeHtml(nc.finding)}</p>
       ${sourceLinks(nc.sources)}
@@ -220,17 +271,53 @@
       <p>${escapeHtml(other.iredell_statesville)}</p>
       <h3>Nearby ABA providers</h3>
       <p>${linkify(report.aba_providers_nearby)}</p>
-      <h3>Recommended written question for each school’s EC chair</h3>
+      <h3>Written-confirmation checklist</h3>
+      <p>Ask each assigned public school, charter, and candidate private school in writing:</p>
       <p>${escapeHtml(question)}</p>
+      <ul>
+        <li>CMS Exceptional Children: (980) 343-6960, <a href="mailto:ec@cms.k12.nc.us">ec@cms.k12.nc.us</a></li>
+        <li>Ask The Halton School, SouthLake Christian Academy, Lake Norman Christian School, and Davidson Day School whether a parent-paid RBT may sit in class without pull-outs or reduced hours.</li>
+        <li>Ask whether NC ESA+ can fund a 1:1 classroom aide at an approving private school; 2027–28 applications open the first Monday of February 2027.</li>
+      </ul>
     `;
   }
 
-  function renderComingSoon() {
-    els.comingSoon.innerHTML = `
-      <h2>Coming Soon to Watch</h2>
+  function renderComingSoon(notes) {
+    const coming = (notes || []).filter((note) => /coming soon/i.test(note));
+    const extra = coming.length
+      ? coming.map((note) => `<p>${escapeHtml(note)}</p>`).join("")
+      : `
       <p><strong>6344 Saint John Ln</strong> — coming Jan 8, 2027. Full brick + basement + main-level bedroom.</p>
       <p>Also watching: 13433 Pierre Reverdy Dr, coming Dec 28, 2026.</p>
+      <p>Huntersville: 15823 Burlingame Dr ($797,900, full brick, main-level guest suite, no basement) is Coming Soon, not active.</p>
     `;
+    els.comingSoon.innerHTML = `<h2>Coming Soon to Watch</h2>${extra}`;
+  }
+
+  function privateSchoolDrivesHtml(listing) {
+    const drives = listing.private_school_drives;
+    if (!drives || typeof drives !== "object" || !Object.keys(drives).length) return "";
+    return `
+      <div class="private-drives">
+        <strong>Private-school drive times</strong>
+        <ul class="drive-list">
+          ${Object.entries(drives)
+            .map(([school, drive]) => `<li><strong>${escapeHtml(school)}:</strong> ${escapeHtml(drive)}</li>`)
+            .join("")}
+        </ul>
+      </div>
+    `;
+  }
+
+  function renderHeader(data) {
+    const criteria = data.criteria || {};
+    if (els.locations) {
+      els.locations.textContent =
+        "Huntersville (#1 priority — where Jess & Dave live now) · Cornelius & Davidson (no farther north than Davidson) · Matthews · Mint Hill · South Charlotte";
+    }
+    if (els.criteria && criteria.budget) {
+      els.criteria.textContent = `${criteria.budget.replace("$625,000-$850,000", "$625k–$850k")} · ${criteria.beds || "4+"} BR / ${criteria.baths || "3+"} BA · 1st-Floor En-Suite · Basement · Nice Backyard · Brick/Stone Ideal · Private school that allows in-class ABA`;
+    }
   }
 
   function renderAlsoConsidered(items) {
@@ -327,14 +414,14 @@
       .map(
         (url, index) => `
         <button type="button" class="thumb${index === 0 ? " is-active" : ""}" data-thumb="${index}" aria-label="Photo ${index + 1}">
-          <img src="${escapeHtml(photoSrc(listing, index))}" data-remote-src="${escapeHtml(url)}" alt="" loading="lazy">
+          <img ${photoImgAttrs(listing, index)} alt="">
         </button>`
       )
       .join("");
 
     const hiddenBlock =
       pref.hidden
-        ? `<div class="hidden-reasons"><strong>Hidden because:</strong> ${
+        ? `<div class="hidden-reasons"><strong>Not Interested because:</strong> ${
             pref.reasons.length ? escapeHtml(pref.reasons.join(" · ")) : "No chip selected"
           }${pref.note ? `<br>Note: ${escapeHtml(pref.note)}` : ""}</div>`
         : "";
@@ -342,7 +429,7 @@
     return `
       <article class="card" data-id="${escapeHtml(listing.id)}">
         <div class="gallery" data-gallery="${escapeHtml(listing.id)}">
-          <img class="hero" src="${escapeHtml(photos[0] ? photoSrc(listing, 0) : FALLBACK_SRC)}" data-remote-src="${escapeHtml(photos[0] || "")}" alt="${escapeHtml(listing.address)} photo 1" loading="lazy">
+          <img class="hero" ${photos[0] ? photoImgAttrs(listing, 0) : `src="${FALLBACK_SRC}"`} alt="${escapeHtml(listing.address)} photo 1">
           <button type="button" class="gallery-nav prev" data-dir="-1" aria-label="Previous photo">‹</button>
           <button type="button" class="gallery-nav next" data-dir="1" aria-label="Next photo">›</button>
           <div class="photo-count">1 / ${count}</div>
@@ -379,7 +466,10 @@
           ${watchouts(listing)}
           <button type="button" class="expand" data-expand>
             Nearby Conveniences
-            <div class="expand-body" hidden>${escapeHtml(listing.conveniences)}</div>
+            <div class="expand-body" hidden>
+              <p>${escapeHtml(listing.conveniences)}</p>
+              ${privateSchoolDrivesHtml(listing)}
+            </div>
           </button>
           ${
             listing.alt_urls && listing.alt_urls.length
@@ -395,7 +485,7 @@
                 : `<button type="button" class="btn btn-fav${pref.favorite ? " is-on" : ""}" data-fav>${
                     pref.favorite ? "❤️ Favorited" : "❤️ Favorite"
                   }</button>
-                   <button type="button" class="btn btn-hide" data-hide>✕ Hide / Pass</button>`
+                   <button type="button" class="btn btn-hide" data-hide>Not Interested</button>`
             }
             <button type="button" class="btn btn-photos" data-all-photos>All ${count} Photos</button>
             <a class="btn btn-listing" href="${escapeHtml(listing.listing_url)}" target="_blank" rel="noopener">Full Listing ↗</a>
@@ -420,9 +510,13 @@
       index = (next + photos.length) % photos.length;
       hero.src = photoSrc(listing, index);
       hero.dataset.remoteSrc = photos[index];
+      hero.dataset.localSrc = localPhotoSrc(listing, index);
+      hero.dataset.listedLocalSrc = listedLocalPhotoSrc(listing, index);
       hero.alt = `${listing.address} photo ${index + 1}`;
       hero.classList.remove("is-fallback");
       delete hero.dataset.fallbackApplied;
+      delete hero.dataset.triedLocal;
+      delete hero.dataset.triedListedLocal;
       delete hero.dataset.triedRemote;
       counter.textContent = `${index + 1} / ${photos.length}`;
       thumbs.forEach((thumb, i) => thumb.classList.toggle("is-active", i === index));
@@ -508,7 +602,7 @@
         matches: "No match listings are currently visible.",
         near: "No near-miss listings are currently visible.",
         favorites: "No favorites yet. Tap ❤️ Favorite on a home you want to keep.",
-        hidden: "No hidden homes. Hide / Pass moves a listing here with your reasons.",
+        hidden: "No Not Interested homes yet. Tap Not Interested on a listing to save your reasons here.",
       };
       els.listings.innerHTML = `<div class="empty">${emptyCopy[state.tab]}</div>`;
       return;
@@ -532,7 +626,7 @@
       .map(
         (url, index) => `
         <button type="button" class="thumb" data-jump="${index}" role="listitem" aria-label="Photo ${index + 1}">
-          <img src="${escapeHtml(photoSrc(listing, index))}" data-remote-src="${escapeHtml(url)}" alt="" loading="lazy">
+          <img ${photoImgAttrs(listing, index)} alt="">
         </button>`
       )
       .join("");
@@ -551,9 +645,13 @@
     state.lightbox.index = index;
     els.lightboxImage.src = photoSrc(state.lightbox.listing, index);
     els.lightboxImage.dataset.remoteSrc = photos[index];
+    els.lightboxImage.dataset.localSrc = localPhotoSrc(state.lightbox.listing, index);
+    els.lightboxImage.dataset.listedLocalSrc = listedLocalPhotoSrc(state.lightbox.listing, index);
     els.lightboxImage.alt = `${state.lightbox.listing.address} photo ${index + 1}`;
     els.lightboxImage.classList.remove("is-fallback");
     delete els.lightboxImage.dataset.fallbackApplied;
+    delete els.lightboxImage.dataset.triedLocal;
+    delete els.lightboxImage.dataset.triedListedLocal;
     delete els.lightboxImage.dataset.triedRemote;
     els.lightboxIndex.textContent = `${index + 1} / ${photos.length}`;
     [...els.lightboxFilm.children].forEach((thumb, i) => thumb.classList.toggle("is-active", i === index));
@@ -618,7 +716,7 @@
     });
     const hidden = state.listings.filter((listing) => prefFor(listing).hidden);
     const lines = [
-      "Jess & Dave house-hunt feedback",
+      "Jess & Dave house-hunt feedback — Share Feedback with Mario",
       `Updated from the ${state.data.generated} shortlist`,
       "",
       "FAVORITES",
@@ -627,7 +725,7 @@
     favorites.forEach((listing) => {
       lines.push(`- ${listing.address}, ${listing.city} · ${money(listing.price)} · ${listing.listing_url}`);
     });
-    lines.push("", "HIDDEN / PASSED");
+    lines.push("", "NOT INTERESTED");
     if (!hidden.length) lines.push("None yet.");
     hidden.forEach((listing) => {
       const pref = prefFor(listing);
@@ -655,7 +753,7 @@
       (window.matchMedia("(pointer: coarse)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent));
     if (mobileShare) {
       try {
-        await navigator.share({ title: "Jess & Dave house-hunt feedback", text });
+        await navigator.share({ title: "Share Feedback with Mario", text });
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
@@ -729,8 +827,9 @@
         ...(data.near_misses || []).map((item) => ({ ...item, group: "near" })),
       ];
       els.generated.textContent = `Verified ${data.generated} · ${state.listings.length} shortlisted homes · ${(data.matches || []).reduce((n, x) => n + (x.photo_urls || []).length, 0) + (data.near_misses || []).reduce((n, x) => n + (x.photo_urls || []).length, 0)} photos`;
+      renderHeader(data);
       renderSchoolGuide(data.school_district_report || {});
-      renderComingSoon();
+      renderComingSoon(data.excluded_notes || []);
       if (data.inventory_note) {
         els.inventory.hidden = false;
         els.inventory.textContent = data.inventory_note;

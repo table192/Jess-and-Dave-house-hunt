@@ -10,8 +10,8 @@ No build step is required. Open `index.html` through any static server, or push 
 
 - `index.html`, `styles.css`, `app.js` — the site
 - `data/listings.json` — verified listing, school, and photo data (do not invent or alter prices, HOA, square footage, URLs, or school facts)
-- `photos/` — local copies of the verified listing photos, used because the remote photo CDN blocks browser hotlinking
-- Favorites and hide reasons persist in `localStorage`, keyed by each listing’s stable `id` (for example `mls-4433749`)
+- `photos/` — local copies of every `photo_urls` image from `data/listings.json`. Galleries read those URLs from the JSON for counts and fallback, and display the local files because the listing photo CDN challenges browser hotlinking. Images are lazy-loaded and fall back on error.
+- Favorites and Not Interested notes persist in `localStorage`, keyed by each listing’s stable `id` (for example `mls-4433749`)
 
 ## Local preview
 
@@ -33,5 +33,5 @@ Use a local server so `./data/listings.json` can load. Opening the HTML file dir
 
 - **Matches / Near Misses / Favorites / Hidden** tabs show live counts.
 - Tap a photo or **All X Photos** to open the fullscreen gallery.
-- **Favorite** and **Hide / Pass** stay on the phone or computer you used.
-- **Share with Mario** builds a readable summary of favorites and hidden homes.
+- **Favorite** and **Not Interested** stay on the phone or computer you used.
+- **Share Feedback with Mario** builds a readable summary of favorites and Not Interested homes.
