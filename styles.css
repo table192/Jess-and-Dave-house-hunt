@@ -104,8 +104,16 @@ h1 {
   line-height: 1.1;
 }
 
-.criteria-line {
+.locations-line {
   margin: 12px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #f7f1e6;
+  font-weight: 600;
+}
+
+.criteria-line {
+  margin: 8px 0 0;
   font-size: 0.95rem;
   line-height: 1.5;
   color: #f3eadb;
@@ -242,6 +250,61 @@ main {
   color: #3c342c;
 }
 
+.guide-callout {
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+
+.guide-callout h3 {
+  margin: 0 0 6px;
+}
+
+.guide-priority {
+  background: #e4f0e6;
+  border: 1px solid #b7d4bf;
+}
+
+.guide-reality {
+  background: #f8e4e0;
+  border: 1px solid #e3c0b8;
+}
+
+.guide-path {
+  background: #e7eef6;
+  border: 1px solid #c3d3e6;
+}
+
+.guide-rank {
+  background: #fff8ea;
+  border: 1px solid #ead7b0;
+}
+
+.guide-county {
+  background: #f4efe6;
+  border: 1px solid var(--line);
+}
+
+.rank-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.drive-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.drive-list li {
+  margin: 2px 0;
+}
+
+.sheet-help {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .source-list {
   padding-left: 18px;
 }
@@ -264,8 +327,12 @@ main {
 }
 
 .coming-soon p {
-  margin: 0;
+  margin: 0 0 6px;
   color: var(--muted);
+}
+
+.coming-soon p:last-child {
+  margin-bottom: 0;
 }
 
 .inventory-note {
@@ -545,6 +612,20 @@ main {
 .expand-body {
   margin-top: 8px;
   color: var(--muted);
+}
+
+.expand-body p {
+  margin: 0;
+}
+
+.private-drives {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.private-drives strong {
+  display: block;
+  margin-bottom: 4px;
 }
 
 .card-actions {
