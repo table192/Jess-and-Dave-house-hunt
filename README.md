@@ -1,1 +1,37 @@
-# Jess-and-Dave-house-hunt
+# Jess & Dave House Hunt
+
+A mobile-first static site for Jess & Dave’s Charlotte-area house search. It is meant to be hosted from the root of this repository on GitHub Pages:
+
+https://table192.github.io/Jess-and-Dave-house-hunt/
+
+No build step is required. Open `index.html` through any static server, or push to GitHub Pages.
+
+## What’s included
+
+- `index.html`, `styles.css`, `app.js` — the site
+- `data/listings.json` — verified listing, school, and photo data (do not invent or alter prices, HOA, square footage, URLs, or school facts)
+- `photos/` — local copies of the verified listing photos, used because the remote photo CDN blocks browser hotlinking
+- Favorites and hide reasons persist in `localStorage`, keyed by each listing’s stable `id` (for example `mls-4433749`)
+
+## Local preview
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080/
+
+Use a local server so `./data/listings.json` can load. Opening the HTML file directly from disk may block that fetch.
+
+## GitHub Pages
+
+1. Merge this site to the default branch.
+2. In the repository settings, enable GitHub Pages from the root of the default branch.
+3. The published URL uses relative paths, so it works at `/Jess-and-Dave-house-hunt/`.
+
+## Using the site
+
+- **Matches / Near Misses / Favorites / Hidden** tabs show live counts.
+- Tap a photo or **All X Photos** to open the fullscreen gallery.
+- **Favorite** and **Hide / Pass** stay on the phone or computer you used.
+- **Share with Mario** builds a readable summary of favorites and hidden homes.
