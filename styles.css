@@ -138,10 +138,28 @@ h1 {
   gap: 6px;
 }
 
-.btn-share,
 .btn-primary {
   background: #f0c27a;
   color: #2a241c;
+}
+
+.sync-pill {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(247, 241, 230, 0.16);
+  color: #f7f1e6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sync-pill.is-offline {
+  background: rgba(240, 194, 122, 0.28);
+}
+
+.sync-pill.is-error {
+  background: rgba(248, 228, 224, 0.28);
 }
 
 .btn-ghost {
@@ -198,9 +216,39 @@ main {
   box-shadow: var(--shadow);
 }
 
-.school-panel {
+.school-panel,
+.weekly-notes {
   margin-bottom: 12px;
   overflow: hidden;
+}
+
+.weekly-notes {
+  background: linear-gradient(135deg, #fff8ea, #f7f1e6);
+}
+
+.weekly-notes textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  resize: vertical;
+  background: white;
+  min-height: 96px;
+}
+
+.weekly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.weekly-saved {
+  margin: 0;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .panel-toggle {
@@ -681,7 +729,8 @@ main {
 .sheet-backdrop[hidden],
 .toast[hidden],
 .load-error[hidden],
-.panel-body[hidden] {
+.panel-body[hidden],
+.weekly-saved[hidden] {
   display: none !important;
 }
 
