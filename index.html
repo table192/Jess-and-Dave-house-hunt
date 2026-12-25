@@ -32,9 +32,7 @@
           <p class="eyebrow">Charlotte-area house hunt</p>
           <h1>Jess &amp; Dave</h1>
         </div>
-        <button type="button" class="btn btn-share" id="share-btn" aria-label="Share feedback with Mario">
-          Share Feedback with Mario
-        </button>
+        <p class="sync-pill" id="sync-status" role="status">Loading saved picks…</p>
       </div>
       <p class="locations-line" id="locations-line">
         Huntersville (#1 priority — where Jess &amp; Dave live now) · Cornelius &amp; Davidson (no farther north than Davidson) · Matthews · Mint Hill · South Charlotte
@@ -61,6 +59,24 @@
     <aside class="coming-soon" id="coming-soon" aria-label="Coming soon to watch"></aside>
 
     <p class="inventory-note" id="inventory-note" hidden></p>
+
+    <section class="panel weekly-notes" id="weekly-notes">
+      <button type="button" class="panel-toggle" id="weekly-toggle" aria-expanded="true" aria-controls="weekly-body">
+        <span>
+          <strong>Notes for Your Weekly Search</strong>
+          <small>Want to tweak your budget, areas, or must-haves? Save a note here—it updates only your Monday weekly checks.</small>
+        </span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="panel-body" id="weekly-body">
+        <label class="note-label" for="weekly-note">Weekly search notes</label>
+        <textarea id="weekly-note" rows="4" placeholder="Budget, neighborhoods, must-haves, or anything else to check on Monday…"></textarea>
+        <div class="weekly-actions">
+          <button type="button" class="btn btn-primary" id="weekly-save">Save for Weekly Checks</button>
+          <p class="weekly-saved" id="weekly-saved" hidden></p>
+        </div>
+      </div>
+    </section>
 
     <div class="toolbar" id="toolbar">
       <div class="tabs" role="tablist" aria-label="Listing groups">
@@ -91,7 +107,7 @@
 
   <footer class="site-footer">
     <p id="method-note"></p>
-    <p>Favorites and Not Interested notes stay on this device. Weekly listing updates keep the same home IDs, so your notes persist.</p>
+    <p>Favorites, Not Interested notes, and weekly search notes save automatically and sync across phones. Weekly listing updates keep the same home IDs, so your notes persist.</p>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
