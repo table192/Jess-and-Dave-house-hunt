@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-28",
   "criteria": {
     "clients": "Jess & Dave",
     "type": "Single-family house",
@@ -84,12 +84,12 @@
     "county_line_note": "County line affects Medicaid administration (Mecklenburg = Alliance Health; Iredell = Vaya Partners after the Oct 1, 2026 merger), not school classroom access.",
     "source_note": "Private-school, charter and ESA+ guidance from Nura's ABA & school-access location briefing (Dec 24, 2026)."
   },
-  "inventory_note": "Of 102 active candidates in the target zips ($600k-$875k, 4+ bd, 3+ ba), about 17 mention a basement, and only 3400 Jonesberry clearly combines a basement with a second main-level en-suite. Most basement homes put the other bedrooms in the basement or have only the primary on the main level. Huntersville (added Dec 24, 2026): of 45 Huntersville listings at $600k-$875k with 4+ bd / 3+ ba on the housesincharlotte MLS feed, only 6 have a basement, and only 10124 Lafoy Dr shows a second main-level bedroom with an en-suite bath alongside a basement.",
+  "inventory_note": "Of 102 active candidates in the target zips ($600k-$875k, 4+ bd, 3+ ba), about 17 mention a basement, and only 3400 Jonesberry clearly combines a basement with a second main-level en-suite. Most basement homes put the other bedrooms in the basement or have only the primary on the main level. Huntersville (added Dec 24, 2026): of 45 Huntersville listings at $600k-$875k with 4+ bd / 3+ ba on the housesincharlotte MLS feed, only 6 have a basement, and only 10124 Lafoy Dr shows a second main-level bedroom with an en-suite bath alongside a basement. Dec 28, 2026 addendum: no new Huntersville/Cornelius/Davidson/Matthews/Mint Hill/South Charlotte listing combined a basement with a second main-level en-suite this week; 13433 Pierre Reverdy Dr (Davidson) went active as a main-level-guest-room near-miss without a basement.",
   "matches": [
     {
       "id": "mls-4426144",
       "mls": "4426144",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "10124 Lafoy Dr",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Skybrook",
@@ -171,7 +171,7 @@
         "photos/10124-lafoy-dr_03.jpg",
         "photos/10124-lafoy-dr_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 35
@@ -179,7 +179,7 @@
     {
       "id": "mls-4433749",
       "mls": "4433749",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "3400 Jonesberry Rd",
       "city": "Mint Hill (28105 mailing; Mecklenburg County)",
       "subdivision": "Elburta Downs",
@@ -261,7 +261,7 @@
         "photos/3400-jonesberry-rd_03.jpg",
         "photos/3400-jonesberry-rd_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28105",
       "county": "Mecklenburg",
       "photo_count": 41
@@ -271,7 +271,7 @@
     {
       "id": "mls-4420468",
       "mls": "4420468",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "6213 Savannah Grace Ln",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Cashion Woods",
@@ -363,7 +363,7 @@
         "photos/6213-savannah-grace-ln_03.jpg",
         "photos/6213-savannah-grace-ln_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 46,
@@ -372,7 +372,7 @@
     {
       "id": "mls-4381809",
       "mls": "4381809",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "401 Greenway St",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "None listed (dead-end street near downtown Huntersville)",
@@ -453,7 +453,7 @@
         "photos/401-greenway-st_03.jpg",
         "photos/401-greenway-st_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 35,
@@ -462,7 +462,7 @@
     {
       "id": "mls-4439144",
       "mls": "4439144",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "14746 Greenpoint Ln",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Skybrook",
@@ -556,7 +556,7 @@
         "photos/14746-greenpoint-ln_03.jpg",
         "photos/14746-greenpoint-ln_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 48,
@@ -565,7 +565,7 @@
     {
       "id": "mls-4440038",
       "mls": "4440038",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "14608 Long Iron Dr",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Skybrook North Parkside",
@@ -654,7 +654,7 @@
         "photos/14608-long-iron-dr_03.jpg",
         "photos/14608-long-iron-dr_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 46,
@@ -663,7 +663,7 @@
     {
       "id": "mls-4447313",
       "mls": "4447313",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "13215 Fiore Place",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Mirabella",
@@ -751,7 +751,7 @@
         "photos/13215-fiore-pl_03.jpg",
         "photos/13215-fiore-pl_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 45,
@@ -760,7 +760,7 @@
     {
       "id": "mls-4318292",
       "mls": "4318292",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "5311 Vernon Ridge Rd",
       "city": "Huntersville 28078 (Mecklenburg County)",
       "subdivision": "Overbrook Estates",
@@ -826,7 +826,7 @@
         "photos/5311-vernon-ridge-rd_03.jpg",
         "photos/5311-vernon-ridge-rd_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "zip": "28078",
       "county": "Mecklenburg",
       "photo_count": 22,
@@ -835,7 +835,7 @@
     {
       "id": "mls-4444522",
       "mls": "4444522",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "19924 Floral Ln",
       "city": "Cornelius",
       "subdivision": "Twinbrook",
@@ -913,7 +913,7 @@
         "photos/19924-floral-ln_03.jpg",
         "photos/19924-floral-ln_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "Has basement, full brick, 4 bed/3 bath and a level wooded yard, but the second main-level bedroom is served by a \"secondary full bath\" that is not described as attached/en-suite; the other two bedrooms are in the basement.",
       "zip": "28031",
       "county": "Mecklenburg",
@@ -922,7 +922,7 @@
     {
       "id": "mls-4450957",
       "mls": "4450957",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "223 N Brackenbury Ln",
       "city": "Charlotte (South Charlotte, 28270)",
       "subdivision": "Laodicea",
@@ -1006,7 +1006,7 @@
         "photos/223-n-brackenbury-ln_03.jpg",
         "photos/223-n-brackenbury-ln_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "Has finished walk-out basement, main-level bedroom + full bath, fenced wooded yard and partial brick, but the main guest bath is not described as en-suite and exterior is only partial brick.",
       "zip": "28270",
       "county": "Mecklenburg",
@@ -1015,7 +1015,7 @@
     {
       "id": "mls-4449747",
       "mls": "4449747",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "10319 Woodview Circle",
       "city": "Charlotte (South Charlotte, 28277)",
       "subdivision": "Woodview",
@@ -1090,7 +1090,7 @@
         "photos/10319-woodview-cir_03.jpg",
         "photos/10319-woodview-cir_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "No basement (slab foundation). Otherwise full brick, main-level guest bedroom with direct access to a full bath, deep backyard, no HOA.",
       "zip": "28277",
       "county": "Mecklenburg",
@@ -1099,7 +1099,7 @@
     {
       "id": "mls-4432803",
       "mls": "4432803",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "11202 Dappled Light Trl",
       "city": "Mint Hill",
       "subdivision": "The Estates At Arlington Woods",
@@ -1179,7 +1179,7 @@
         "photos/11202-dappled-light-trl_03.jpg",
         "photos/11202-dappled-light-trl_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "No basement (crawl space). Otherwise main-level guest suite, partial brick, large flat backyard, 2023 build.",
       "zip": "28227",
       "county": "Mecklenburg",
@@ -1188,7 +1188,7 @@
     {
       "id": "mls-4444412",
       "mls": "4444412",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "8500 a Potter Rd",
       "city": "Matthews (Union County, Weddington area)",
       "subdivision": "Wellington Woods",
@@ -1265,7 +1265,7 @@
         "photos/8500-potter-rd_03.jpg",
         "photos/8500-potter-rd_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "No basement (slab). Otherwise two main-level primary suites each with its own attached full bath, 2.53 private acres, partial brick, Weddington schools.",
       "zip": "28104",
       "county": "Union",
@@ -1274,7 +1274,7 @@
     {
       "id": "mls-4438314",
       "mls": "4438314",
-      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 24, 2026)",
+      "status": "Active (re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
       "address": "3448 Shadow Lake Ln",
       "city": "Matthews (Union County, 28104)",
       "subdivision": "Willowbrook",
@@ -1357,11 +1357,64 @@
         "photos/3448-shadow-lake-ln_03.jpg",
         "photos/3448-shadow-lake-ln_04.jpg"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "near_miss_reason": "No basement (crawl space). Otherwise full brick, main-level secondary living quarters with bedroom + full bath, nearly 1 acre, UCPS.",
       "zip": "28104",
       "county": "Union",
       "photo_count": 47
+    },
+    {
+      "id": "mls-4450533",
+      "mls": "4450533",
+      "status": "Active (went from Coming Soon to Active; on site 13 days as of Dec 28, 2026; re-checked live on housesincharlotte.com MLS feed, Dec 28, 2026)",
+      "address": "13433 Pierre Reverdy Dr",
+      "city": "Davidson 28036 (Mecklenburg County)",
+      "subdivision": "Bradford",
+      "price": 675000,
+      "hoa_monthly": 48,
+      "hoa_display": "$48/mo ($290 paid semi-annually, mandatory)",
+      "beds": 4,
+      "baths": "3 full",
+      "sqft": 2867,
+      "lot_size": "0.15 acres",
+      "year_built": 2009,
+      "exterior": "Hardboard Siding (no brick/stone per MLS)",
+      "has_brick_stone": false,
+      "first_floor_ensuite": "UNCONFIRMED - main-level guest bedroom + full bath (en-suite not confirmed). Listing remarks: \"A spacious primary suite and an additional bedroom and full bath offer the convenience and versatility of main-level living\". MLS rooms: Primary Bedroom (Main), a second Bedroom (Main), two Full Baths (Main); MLS does not explicitly tag the second bedroom En Suite.",
+      "basement": "NO - Foundation: Crawl Space",
+      "backyard_notes": "Rear porch; listing: spacious backyard with extensive paver patio and built-in gas fire pit. Small 0.15-acre lot. Bradford amenities: playground, fields and trails; sidewalks.",
+      "school_district": "Charlotte-Mecklenburg Schools (CMS)",
+      "schools": "Nearby Bradford homes are assigned Davidson K-8 (elementary/middle; some records show Bailey Middle) and William Amos Hough High - verify with CMS school locator",
+      "alt_urls": [
+        "https://www.coldwellbankerhomes.com/nc/davidson/13433-pierre-reverdy-dr/pid_75130984/"
+      ],
+      "summary": "Newly active Davidson near-miss in Bradford (went from Coming Soon to Active on Dec 28, 2026). $675k, 4 bd / 3 ba, 2,867 finished sq ft (2,000 main / 867 upper), 2009 Cottage, 2-car attached garage. Main level has the primary suite plus a second bedroom and two full baths; upper level has 2 bedrooms, 1 full bath and a loft. Rear porch and paver patio with built-in gas fire pit. No basement (crawl space) is why it is a near-miss. MLS currently publishes only 1 photo; more photos may be added later. About 2 miles from Davidson Main Street.",
+      "hoa_vetting": "Bradford HOA managed by Cedar Management Group. Association Fee $290 paid semi-annually (~$48/mo); dues cover common areas, playground, fields and trails. Web search found no special assessments, lawsuits or complaints (comparable Bradford listings report 'Proposed Special Assessment: No'). Bradford is an established, non-gated neighborhood (built 2004-2017) along Davidson-Concord Rd next to River Run Country Club.",
+      "red_flags": [
+        "No basement (crawl space); siding exterior, not brick/stone; small 0.15 ac lot",
+        "Main-level guest bedroom + full bath (en-suite not confirmed)",
+        "MLS currently publishes only 1 listing photo; more photos may be added later",
+        "Exact CMS school assignment should be verified with the CMS school locator"
+      ],
+      "conveniences": "Grocery: Harris Teeter, 431 Peninsula Dr (Davidson Commons) ~3.5 mi / 10 min drive; Pharmacy: CVS, 127 S Main St (Davidson) ~2.6 mi / 7 min; Hospital: Atrium Health Lake Norman ~4.4 mi / 13 min (Atrium Health Huntersville ~6.6 mi / 12 min); Park: Faulkner Square Park ~1.8 mi / 5 min (Robert C. Bradford Regional Park ~3.7 mi / 9 min). Private schools: The Halton School ~12.4 mi / 23 min; SouthLake Christian ~10.9 mi / 19 min; Lake Norman Christian ~7.2 mi / 14 min; Davidson Day ~3.4 mi / 10 min. Driving distances via OSRM. About 2 miles from Davidson Main Street; sidewalks and walking trails in Bradford.",
+      "private_school_drives": {
+        "The Halton School": "~12.4 mi / 23 min",
+        "SouthLake Christian Academy": "~10.9 mi / 19 min",
+        "Lake Norman Christian School": "~7.2 mi / 14 min",
+        "Davidson Day School": "~3.4 mi / 10 min"
+      },
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4450533/13433-pierre-reverdy-dr-davidson-nc-28036/",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1797460935/93/93_4450533_01.jpg"
+      ],
+      "local_photos": [
+        "photos/13433-pierre-reverdy-dr_01.jpg"
+      ],
+      "verified_date": "2026-12-28",
+      "zip": "28036",
+      "county": "Mecklenburg",
+      "photo_count": 1,
+      "near_miss_reason": "No basement (crawl space). Main-level guest bedroom + full bath (en-suite not confirmed); hardboard siding, not brick/stone; small 0.15 ac lot."
     }
   ],
   "other_considered": [
@@ -1457,10 +1510,11 @@
     }
   ],
   "excluded_notes": [
-    "Coming Soon (not yet active): 6344 Saint John Ln (coming 01/08/2027; full brick, basement, main-level bedroom) and 13433 Pierre Reverdy Dr (coming 12/28/2026) - worth watching.",
+    "Coming Soon watchlist (updated Dec 28, 2026): 13433 Pierre Reverdy Dr is now Active (added to near-misses on Dec 28, 2026).",
+    "6344 Saint John Ln, Charlotte NC 28210 (MLS 4450971) is still Coming Soon (listed to go active 01/08/2027) and now shows a list price of $875,000 (just above the $850k budget), 4 bd / 3 ba, Brick Full + Hardboard Siding, partially finished walk-out/daylight basement with stubbed bath and basement garage door; room-level main-floor en-suite not yet published.",
     "Pending/under contract or no longer available Realtor.com extras were excluded.",
-    "Huntersville: 15823 Burlingame Dr ($797,900, full brick, main-level guest suite, no basement) is Coming Soon, not active.",
+    "15823 Burlingame Dr, Huntersville (MLS 4450791) is still Coming Soon at $797,900, full brick, crawl space (no basement).",
     "Huntersville Realtor.com-only extras not on the housesincharlotte MLS feed were under contract/pending (e.g., 13709 Berkley Ave, 11646 Red Falcon Ct, 15320 Fred Brown Rd, 12822 Cadgwith Cove Dr) or builder inventory, or lacked a basement and clear en-suite (5704 Snapdragon Ln, 15610 Sanderson Hill Rd); 12822 Cadgwith Cove ($875,000, basement) is above budget and under contract."
   ],
-  "method": "housesincharlotte.com MLS feed city/price pages and detail pages (MLS fields, rooms by level, status), cross-checked with Realtor.com; all shortlisted statuses re-checked live on Dec 24, 2026. Read-only research; no agents, sellers, HOAs or schools contacted."
+  "method": "housesincharlotte.com MLS feed city/price pages and detail pages (MLS fields, rooms by level, status), cross-checked with Realtor.com; all shortlisted statuses re-checked live on Dec 28, 2026. Read-only research; no agents, sellers, HOAs or schools contacted."
 }
